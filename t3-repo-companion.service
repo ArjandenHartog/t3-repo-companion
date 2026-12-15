@@ -1,0 +1,12 @@
+[Unit]
+Description=T3 repository companion
+After=t3code.service
+
+[Service]
+ExecStart=%h/t3-repo-companion/.venv/bin/python %h/t3-repo-companion/companion.py
+Restart=always
+RestartSec=10
+UMask=0077
+
+[Install]
+WantedBy=default.target
